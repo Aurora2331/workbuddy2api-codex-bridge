@@ -43,6 +43,7 @@ try {
 }
 
 # 2. Push using an inline remote so the token never lands on disk.
+git branch -M main
 $remoteUrl = "https://" + $Owner + ":" + $Token + "@github.com/" + $Owner + "/" + $Repo + ".git"
 git -c http.proxy= -c https.proxy= push $remoteUrl "HEAD:refs/heads/main"
 
