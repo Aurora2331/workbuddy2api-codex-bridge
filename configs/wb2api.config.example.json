@@ -1,0 +1,70 @@
+{
+  "listen": "127.0.0.1:7863",
+  "api_key": "sk-REPLACE_WITH_GENERATED_KEY",
+  "auth_dir": "./auths",
+  "state_file": "./data/state.json",
+  "global": {
+    "enabled": true
+  },
+  "model_routes": [
+    { "match": "gpt-*-astra", "target": "cn:glm-5.3-flash" },
+    { "match": "gpt-daybreak-*", "target": "cn:glm-5.3-flash" },
+    { "match": "gpt-*", "target": "cn:deepseek-v4.1-flash" }
+  ],
+  "models": {
+    "hidden": []
+  },
+  "schedule": {
+    "checkin_enabled": true,
+    "checkin_hours": [9, 12, 15, 18, 21],
+    "travel_enabled": true,
+    "travel_hours": [9, 21],
+    "activity_enabled": true,
+    "activity_hours": [10],
+    "keepalive_enabled": true,
+    "keepalive_hours": [22],
+    "blackcat_enabled": true,
+    "blackcat_hours": [23],
+    "growth_enabled": true,
+    "growth_hours": [1],
+    "balance_refresh_enabled": true,
+    "balance_refresh_minutes": 5,
+    "liveness_enabled": true,
+    "liveness_minutes": 30,
+    "include_disabled_in_tasks": false
+  },
+  "pool": {
+    "max_in_flight": 3,
+    "max_in_flight_global": 2,
+    "in_flight_wait": "30s",
+    "breaker_threshold": 3,
+    "breaker_cooldown": "30m",
+    "breaker_cooldown_max": "6h",
+    "degrade_threshold": 5,
+    "degrade_cooldown": "10m",
+    "prefer_expiring": true,
+    "credit_floor": 100,
+    "cross_realm": "off"
+  },
+  "session_sticky": {
+    "enabled": true,
+    "ttl": "30m",
+    "gc_interval": "5m"
+  },
+  "logging": {
+    "request_archive_enabled": true,
+    "request_retention_days": 7,
+    "request_archive_max_mb": 100,
+    "task_log_enabled": true,
+    "task_log_retention_days": 30,
+    "system_log_enabled": true,
+    "system_log_retention_days": 30,
+    "usage_retention_days": 0,
+    "credit_log_enabled": true,
+    "credit_log_retention_days": 0
+  },
+  "panel": {
+    "update_check": false,
+    "update_channel": "stable"
+  }
+}

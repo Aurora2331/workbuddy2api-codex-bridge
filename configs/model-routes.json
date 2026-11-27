@@ -1,0 +1,5 @@
+[
+  { "match": "gpt-*-astra", "target": "cn:glm-5.3-flash" },
+  { "match": "gpt-daybreak-*", "target": "cn:glm-5.3-flash" },
+  { "match": "gpt-*", "target": "cn:deepseek-v4.1-flash" }
+]

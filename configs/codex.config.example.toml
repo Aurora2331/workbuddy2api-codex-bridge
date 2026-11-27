@@ -1,0 +1,21 @@
+# Codex provider configuration for a local WorkBuddy2API gateway.
+# Copy the relevant parts into %USERPROFILE%\.codex\config.toml.
+# Values here assume the gateway listens on 127.0.0.1:7863.
+
+model = "cn:deepseek-v4.1-flash"
+model_provider = "workbuddy"
+model_catalog_json = 'C:\Users\YOURNAME\.codex\model-catalogs\workbuddy-local.json'
+model_reasoning_effort = "low"
+
+[model_providers.workbuddy]
+name = "workbuddy"
+# The gateway exposes /v1/responses, so the Responses protocol works directly.
+wire_api = "responses"
+requires_openai_auth = true
+base_url = "http://127.0.0.1:7863/v1"
+
+# Notes
+# 1. requires_openai_auth = true keeps Codex from demanding its own login flow.
+# 2. Do not append /v1 twice. base_url already ends with /v1.
+# 3. For Claude Code instead of Codex, the base_url drops the /v1 suffix and
+#    ANTHROPIC_BASE_URL points at http://127.0.0.1:7863.

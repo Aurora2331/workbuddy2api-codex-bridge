@@ -1,0 +1,25 @@
+# Credentials. Never commit these.
+auths/
+data/
+config.json
+*.info
+auth.json
+
+# Runtime output
+*.log
+.tmp*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local overrides
+config.local.json
+*.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini
